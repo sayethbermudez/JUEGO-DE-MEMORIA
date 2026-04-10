@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENA - Juego de Memoria</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section id="vista-login" class="screen">
+        <div class="login-card">
+            <img src="https://oficinavirtualderadicacion.sena.edu.co/oficinavirtual/Resources/logoSenaNaranja.png" alt="Logo SENA" class="login-logo">
+            <h2>Bienvenido Aprendiz</h2>
+            <p>Ingresa tu nombre para comenzar la formación</p>
+            <input type="text" id="username" placeholder="Escriba su nombre...">
+            <button onclick="irANiveles()" class="control-btn play">Entrar a Jugar</button>
+        </div>
+    </section>
+
+    <section id="vista-niveles" class="screen hidden">
+        <div class="main-wrapper"> 
+            <header class="game-header">
+                <img src="https://oficinavirtualderadicacion.sena.edu.co/oficinavirtual/Resources/logoSenaNaranja.png" alt="Logo SENA" class="header-logo">
+                <h1>Hola, <span id="display-name"></span></h1>
+                <p>Selecciona la temática del nivel:</p>
+                <div class="level-menu">
+                    <button onclick="cambiarNivel(1)" class="lvl-card">Nivel 1 <span>Motos</span></button>
+                    <button onclick="cambiarNivel(2)" class="lvl-card">Nivel 2 <span>Súper Autos</span></button>
+                    <button onclick="cambiarNivel(3)" class="lvl-card">Nivel 3 <span>Caballos</span></button>
+                    <button onclick="cambiarNivel(4)" class="lvl-card">Nivel 4 <span>Pitbulls</span></button>
+                    <button onclick="cambiarNivel(5)" class="lvl-card">Nivel 5 <span>Clásicos</span></button>
+                </div>
+            </header>
+        </div>
+    </section>
+
+    <section id="vista-juego" class="screen hidden">
+        <div class="main-wrapper">
+            <header class="game-header">
+                <div class="game-nav">
+                    <button onclick="volverANiveles()" class="mini-btn">← Volver a Niveles</button>
+                    <h2 id="nivel-titulo">Nivel 1</h2>
+                </div>
+                
+                <div class="scoreboard">
+                    <div class="stat">
+                        <span class="label">Tiempo:</span>
+                        <span id="timer" class="value">00:00</span>
+                    </div>
+                    <div class="stat">
+                        <span class="label">Parejas:</span>
+                        <span id="matches" class="value">0</span><span id="total-matches" class="value">/8</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="btn-start" class="control-btn play">Iniciar</button>
+                    <button id="btn-stop" class="control-btn stop">Detener</button>
+                    <button id="btn-restart" class="control-btn reset">Reiniciar</button>
+                </div>
+
+                <div id="mensaje-victoria" class="victory-box hidden">
+                    <p>¡Nivel Completado!</p>
+                    <button id="btn-siguiente" onclick="pasarSiguienteNivel()" class="control-btn next-btn">Siguiente Nivel →</button>
+                </div>
+            </header>
+
+            <main id="game-board" class="game-grid"></main>
+        </div>
+    </section>
+
+    <footer class="game-footer">
+        <p>SENA - Centro de Gestión de Mercados, Logística y Tecnologías de la Información</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

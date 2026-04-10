@@ -1,0 +1,57 @@
+:root {
+    --sena-green: #39A900;
+}
+
+body { background-color: #000000; color: white; font-family: 'Segoe UI', sans-serif; margin: 0; }
+.screen { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+.hidden { display: none !important; }
+
+/* LOGOS */
+.login-logo { width: 100%; max-width: 250px; border-radius: 10px; margin-bottom: 20px; }
+.header-logo { width: 180px; border-radius: 8px; margin-bottom: 15px; }
+
+/* CONTENEDORES */
+.login-card { background: #1a1a1a; padding: 40px; border-radius: 20px; border: 1px solid #333; text-align: center; max-width: 400px; }
+#username { width: 90%; padding: 12px; margin: 20px 0; background: #222; border: 1px solid #444; color: white; border-radius: 5px; }
+
+/* MENÚ NIVELES */
+.level-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; margin-top: 20px; width: 100%; }
+.lvl-card { background: #222; border: 2px solid var(--sena-green); color: white; padding: 15px; border-radius: 12px; cursor: pointer; transition: 0.3s; }
+.lvl-card:hover { background: var(--sena-green); transform: translateY(-3px); }
+
+/* JUEGO UI */
+.main-wrapper { max-width: 800px; width: 100%; text-align: center; }
+.game-header { background: #1a1a1a; padding: 20px; border-radius: 15px; border: 1px solid #333; position: relative; }
+.scoreboard { display: flex; justify-content: center; gap: 20px; margin: 15px 0; }
+.stat { background: #222; padding: 10px; border-radius: 8px; min-width: 90px; }
+.stat .value { color: var(--sena-green); font-weight: bold; font-size: 1.2rem; }
+
+/* NUEVO: ESTILO VICTORIA */
+.victory-box { margin-top: 15px; padding: 10px; border-top: 1px solid #333; animation: fadeIn 0.5s ease; }
+.victory-box p { color: var(--sena-green); font-weight: bold; font-size: 1.3rem; margin-bottom: 10px; }
+.next-btn { background: #007bff; border: none; padding: 12px 25px; border-radius: 5px; color: white; font-weight: bold; cursor: pointer; }
+.next-btn:hover { background: #0056b3; transform: scale(1.05); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* BOTONES */
+.controls { display: flex; justify-content: center; gap: 10px; }
+.control-btn { border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; color: white; }
+.play { background: var(--sena-green); }
+.stop { background: #cc0000; }
+.reset { background: #555; }
+
+/* GRILLA */
+.game-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-top: 30px; }
+.disabled-grid { pointer-events: none; opacity: 0.6; }
+
+/* CARTAS */
+.card { width: 100%; aspect-ratio: 1/1; perspective: 1000px; cursor: pointer; }
+.card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+.card.flipped .card-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 10px; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+.card-front { background: var(--sena-green); }
+.card-back { background: white; transform: rotateY(180deg); overflow: hidden; }
+.card-back img { width: 100%; height: 100%; object-fit: cover; }
+
+.game-footer { padding: 30px; text-align: center; color: #444; font-size: 0.8rem; }
